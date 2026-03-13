@@ -1,36 +1,29 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ImpactGrad | Secure Inquiry Terminal</title>
-<!-- Tailwind CSS with plugins -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Google Fonts for Gill Sans (closest approximation via Lexend/Poppins) and Times New Roman -->
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@800;900&amp;display=swap" rel="stylesheet"/>
-<style data-purpose="brand-typography">
-    /* Using Lexend for that "Extra Heavy" Gill Sans avant-garde look */
-    .font-heavy-header {
-      font-family: 'Lexend', sans-serif;
-      font-weight: 900;
-      letter-spacing: -0.05em;
-      text-transform: uppercase;
-    }
-    .font-serif-body {
-      font-family: "Times New Roman", Times, serif;
-    }
-  </style>
-<style data-purpose="custom-theme">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ImpactGrad | Global Admissions Advisory</title>
+  <!-- Tailwind CSS with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- EB Garamond – premium serif for body, Gill Sans for nav (from reference) -->
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
     :root {
       --cream: #f4eacc;
       --maroon: #3f0703;
       --gold: #e1b43e;
+      --fh: 'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', sans-serif;
     }
     body {
       background-color: var(--cream);
       color: var(--maroon);
       overflow-x: hidden;
+      font-family: 'EB Garamond', 'Times New Roman', serif;
     }
+    body.menu-open { overflow: hidden; }
+
+    /* background curves */
     .brand-curve-tl {
       position: absolute;
       width: 60vw;
@@ -60,184 +53,513 @@
     .text-gold { color: var(--gold); }
     .bg-maroon { background-color: var(--maroon); }
     .text-maroon { color: var(--maroon); }
+
+    /* enhanced form styles */
+    .form-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(225, 180, 62, 0.15);
+    }
+    .form-input.is-valid { border-color: #10b981; }
+    .form-input.is-invalid { border-color: #ef4444; }
+    .validation-message { font-size: 0.7rem; min-height: 1.2rem; }
+    .char-counter {
+      font-size: 0.7rem;
+      color: rgba(225, 180, 62, 0.6);
+      text-align: right;
+      margin-top: 0.25rem;
+    }
+    .btn-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e1b43e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      background-size: 1.2rem;
+      padding-right: 2.5rem;
+    }
+
+    /* navbar styles (from reference) */
+    #nav { 
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000; 
+      padding: 18px 64px; display: flex; align-items: center; 
+      justify-content: space-between; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+      background: transparent;
+    }
+    #nav.scrolled { 
+      background: var(--cream); 
+      backdrop-filter: blur(10px); padding: 13px 64px; 
+      border-bottom: 1px solid rgba(225,180,62,0.25); 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .nav-link { 
+      font-family: var(--fh);
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; 
+      font-weight: 500; color: var(--maroon); transition: color 0.25s; 
+      text-decoration: none;
+    }
+    .nav-link:hover { color: var(--gold); }
+    .nav-cta { 
+      font-family: var(--fh);
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; 
+      font-weight: 600; background: transparent; border: 1px solid var(--gold); 
+      color: var(--golddark); padding: 10px 24px; transition: all 0.3s; 
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--maroon2); border-color: var(--gold); }
+
+    /* mobile menu */
+    #mob-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--maroon2);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      transform: translateY(-100%);
+      transition: transform 0.4s ease;
+    }
+    #mob-menu.open { transform: translateY(0); }
+    .mob-link {
+      font-family: var(--fh);
+      font-size: 1.8rem !important;
+      font-weight: 600 !important;
+      color: var(--cream);
+      transition: color 0.25s;
+      text-align: center;
+      text-decoration: none;
+    }
+    .mob-link:hover { color: var(--gold); }
+
+    /* responsive navbar */
+    @media (max-width: 1024px) {
+      #nav, #nav.scrolled { padding: 16px 20px; }
+      #nav > div:first-of-type { display: none; }
+      #ham { display: block !important; }
+    }
+    @media (min-width: 1025px) {
+      #ham { display: none !important; }
+    }
+    #ham {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    #ham span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--maroon);
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* heading font */
+    .font-heavy-header {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
   </style>
 </head>
-<body class="antialiased font-serif-body min-h-screen relative">
-<!-- BEGIN: Architectural Background Elements -->
-<div class="brand-curve-tl opacity-10 pointer-events-none"></div>
-<div class="brand-curve-br opacity-5 pointer-events-none"></div>
-<!-- END: Architectural Background Elements -->
-<!-- BEGIN: MainHeader -->
-<header class="relative z-10 pt-12 px-6 lg:px-20 flex justify-between items-start border-b-2 border-maroon pb-8">
-<div data-purpose="branding">
-<h2 class="font-heavy-header text-2xl leading-none">IMPACTGRAD</h2>
-<p class="text-xs tracking-widest mt-1 opacity-70">DIPLOMATIC DOSSIER v.2.04</p>
-</div>
-<div class="text-right hidden md:block">
-<p class="text-[10px] uppercase font-bold tracking-tighter mb-1">Status: Operational</p>
-<p class="text-[10px] uppercase font-bold tracking-tighter text-gold">Security Level: Level 5 Clear</p>
-</div>
-</header>
-<!-- END: MainHeader -->
-<main class="relative z-10">
-<!-- BEGIN: Hero Section -->
-<section class="px-6 lg:px-20 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-<div class="lg:col-span-8">
-<h1 class="font-heavy-header text-[15vw] lg:text-[12rem] leading-[0.85] m-0 -ml-2 lg:-ml-4">
-          CONTACT
+<body class="antialiased min-h-screen relative">
+  <!-- Background curves -->
+  <div class="brand-curve-tl opacity-10 pointer-events-none"></div>
+  <div class="brand-curve-br opacity-5 pointer-events-none"></div>
+
+  <!-- MOBILE MENU -->
+  <div id="mob-menu">
+    <button id="close-mob" style="position:absolute;top:28px;right:36px;color:rgba(254,249,233,0.5);font-size:1.5rem;background:none;border:none;">✕</button>
+    <a href="about.html" class="mob-link">About</a>
+    <a href="mentorship.html" class="mob-link">Mentorship</a>
+    <a href="programme.html" class="mob-link">The Programme</a>
+    <a href="#insights" class="mob-link">Insights</a>
+    <a href="contact-us.html" class="mob-link">Contact</a>
+    <a href="contact-us.html" class="nav-cta" style="background:var(--gold); color:var(--maroon2); border:none; padding:12px 28px;">Request Consideration</a>
+  </div>
+
+  <!-- NAVBAR (fixed) -->
+  <nav id="nav">
+    <a href="home.html" style="display:flex;align-items:center;">
+      <img src="https://res.cloudinary.com/ddr8ylakx/image/upload/v1772017901/Logo_-_Vector_gtdaiv.png" alt="ImpactGrad" style="height:80px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(225,180,62,0.22));" onerror="this.outerHTML='<span style=\'font-family:var(--fh);font-size:1.3rem;font-weight:600;color:#fef9e9;letter-spacing:.04em;\'>ImpactGrad</span>'" /> 
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="mentorship.html" class="nav-link">Personal Mentorship</a>
+      <a href="programme.html" class="nav-link">ImpactGrad Programme</a>
+      <a href="#insights" class="nav-link">Insights</a>
+      <a href="contact-us.html" class="nav-link">Contact</a>
+    </div>
+    <a href="contact-us.html" class="hidden lg:block nav-cta">Request Consideration</a>
+    <button id="ham" class="lg:hidden">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <main class="relative z-10">
+    <!-- HERO SECTION with top padding to clear fixed navbar -->
+    <section class="px-6 lg:px-20 pt-32 lg:pt-40 pb-20 lg:pb-32 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8">
+        <h1 class="font-heavy-header text-[15vw] lg:text-[12rem] leading-[0.85] m-0 -ml-2 lg:-ml-4">
+          ADMISSIONS
         </h1>
-</div>
-<div class="lg:col-span-4 pb-4">
-<p class="text-xl lg:text-2xl leading-tight border-l-4 border-maroon pl-6 py-2">
-          Secure communications channel for high-stakes partnerships and diplomatic inquiries. Your transmission will be handled with absolute discretion.
+      </div>
+      <div class="lg:col-span-4 pb-4">
+        <p class="text-xl lg:text-2xl leading-tight border-l-4 border-maroon pl-6 py-2">
+          Personal mentorship for entry to the world's most selective universities. Every inquiry is reviewed by our senior advisors.
         </p>
-</div>
-</section>
-<!-- END: Hero Section -->
-<!-- BEGIN: Contact & Transmission -->
-<section class="px-6 lg:px-20 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 border-t-2 border-maroon border-b-2">
-<!-- Transmission Technical Specs -->
-<aside class="lg:col-span-3 space-y-12">
-<div class="space-y-4" data-purpose="terminal-specs">
-<div class="border-t border-maroon pt-4">
-<span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Uplink Encryption</span>
-<p class="font-mono text-sm uppercase">AES-256 / RSA-4096</p>
-</div>
-<div class="border-t border-maroon pt-4">
-<span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Connection Bandwidth</span>
-<p class="font-mono text-sm uppercase">Dedicated 10 GBPS</p>
-</div>
-<div class="border-t border-maroon pt-4">
-<span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Node Status</span>
-<p class="font-mono text-sm uppercase flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
-              Active Ready
+      </div>
+    </section>
+
+    <!-- ENHANCED CONSULTATION FORM -->
+    <section class="px-6 lg:px-20 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 border-t-2 border-maroon border-b-2">
+      <!-- sidebar stats -->
+      <aside class="lg:col-span-3 space-y-12">
+        <div class="space-y-4" data-purpose="admissions-stats">
+          <div class="border-t border-maroon pt-4">
+            <span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Partner Universities</span>
+            <p class="font-mono text-sm uppercase">200+ worldwide</p>
+          </div>
+          <div class="border-t border-maroon pt-4">
+            <span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Success Rate</span>
+            <p class="font-mono text-sm uppercase">94% admit rate</p>
+          </div>
+          <div class="border-t border-maroon pt-4">
+            <span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Scholarships Secured</span>
+            <p class="font-mono text-sm uppercase flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
+              ₹12Cr+
             </p>
-</div>
-</div>
-</aside>
-<!-- Secure Transmission Form -->
-<div class="lg:col-span-9 bg-maroon text-white p-8 lg:p-16 relative overflow-hidden">
-<!-- Decoration Inside Form -->
-<div class="absolute top-0 right-0 w-32 h-32 border-r-8 border-t-8 border-gold m-4 opacity-50"></div>
-<div class="relative z-10 max-w-2xl">
-<h3 class="font-heavy-header text-4xl lg:text-6xl text-gold mb-10 leading-none">Secure Transmission</h3>
-<form class="space-y-8" id="transmission-form">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
-<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="id-code">Origin Entity (Name)</label>
-<input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0" id="id-code" placeholder="SURNAME, INITIALS" type="text"/>
-</div>
-<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
-<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="freq">Comms Frequency (Email)</label>
-<input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0" id="freq" placeholder="SECURE@NODE.ORG" type="email"/>
-</div>
-</div>
-<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
-<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="subject">Briefing Subject</label>
-<input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0" id="subject" placeholder="STRATEGIC PARTNERSHIP REQ" type="text"/>
-</div>
-<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
-<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="intelligence">Encrypted Intelligence (Message)</label>
-<textarea class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 resize-none" id="intelligence" placeholder="INPUT DATA..." rows="4"></textarea>
-</div>
-<button class="group relative inline-flex items-center justify-center px-12 py-5 font-heavy-header bg-gold text-maroon hover:bg-white transition-all duration-300 transform active:scale-95" type="submit">
-<span>Execute Transmission</span>
-<svg class="h-6 w-6 ml-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-</button>
-</form>
-</div>
-</div>
-</section>
-<!-- END: Contact & Transmission -->
-<!-- BEGIN: Global Command Centers -->
-<section class="px-6 lg:px-20 py-24">
-<h2 class="font-heavy-header text-5xl lg:text-7xl mb-16">Global Command Centers</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-<!-- London Node -->
-<div class="group cursor-default">
-<div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
-<img alt="Architectural shot of London Node" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbch6rRDvum2o0QOm__lXk3gAOy2CfaqEp_soYbKGh5ZdVvnebUeZWvwapO49p9-KrMZLbWPlTkuFhFVR0TQTh9r-pr3m82YWv5pTHESoWY3f6szxTVhLMtvsdQqatDNjI76ys2GcIMmktrucjlPMlG2SODMOU2E4cvtVYoOHCqdnec0JIlvM5XiyBPdtaiQhPvMKDv1Eom8n7RHaabljsqFberC-W1-yuuUNWin5CPGDsu7Tjw1u-hNL__J6QtcY-9XxmGQinj1Q"/>
-<div class="absolute inset-0 bg-maroon/20"></div>
-</div>
-<h4 class="font-heavy-header text-3xl">London</h4>
-<p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Node 01: EMEA Division</p>
-<div class="text-sm font-mono space-y-1 opacity-80">
-<p>51.5074° N, 0.1278° W</p>
-<p>12 Bruton Place, Mayfair</p>
-<p>+44 20 7946 0000</p>
-</div>
-</div>
-<!-- NYC Node -->
-<div class="group cursor-default">
-<div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
-<img alt="Architectural shot of NYC Node" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8msZgoi1yOnwVODc8Lxk1tQ9UlV_oR81ghY_d00telf5om16TAcwLy1-0SwzGgt2laJueUaNUjTqFLu6saDO1qjwelO-qO5LzpNrXitfBRMnbzxYmQienORfmsftSNOwwQ_QFbgPSmET1i199rwMg4fbXL5n5edRNCDZZqmQxygKxah0FEgUAxnHLvG5qGikP0sFP0b-XoHx695f9-l26CmI-hR6Ig8y8Z9PV7UmDbPFVwPZzgx21CzDdY2RarKeYFTDPx5hfaMo"/>
-<div class="absolute inset-0 bg-maroon/20"></div>
-</div>
-<h4 class="font-heavy-header text-3xl">NYC</h4>
-<p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Node 02: Americas Division</p>
-<div class="text-sm font-mono space-y-1 opacity-80">
-<p>40.7128° N, 74.0060° W</p>
-<p>7 World Trade Center, FI 45</p>
-<p>+1 212 555 0199</p>
-</div>
-</div>
-<!-- Dubai Node -->
-<div class="group cursor-default">
-<div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
-<img alt="Architectural shot of Dubai Node" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqPiL-yip3D9NvJxKTmFmFcfWJ5M4blRwQI2VQba8CjXXmS5096y6LPDLlMMSH-BFFvlgnuxqdoLXOzBdm8KHNEY5vOz7fO4xFYLxoIhqraevhqNItljcVsComvOAet4ndTxwoaHjnIYoHDiE7te-70e4Fo8BtRmtAbcNj4dRmfL6rhIcdnG6kXveiWOBAM4lbC6vnuO2r43dW1yJcdqL4cUEgHcsnGXXEOP9R6l4RxIN6PvGfj8UzMhrAmKuE81CISTPfDZto0qU"/>
-<div class="absolute inset-0 bg-maroon/20"></div>
-</div>
-<h4 class="font-heavy-header text-3xl">Dubai</h4>
-<p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Node 03: MENA Division</p>
-<div class="text-sm font-mono space-y-1 opacity-80">
-<p>25.2048° N, 55.2708° E</p>
-<p>DIFC Precinct Building 5</p>
-<p>+971 4 362 0000</p>
-</div>
-</div>
-</div>
-</section>
-<!-- END: Global Command Centers -->
-</main>
-<!-- BEGIN: Footer -->
-<footer class="relative z-10 px-6 lg:px-20 py-12 border-t-4 border-maroon bg-cream">
-<div class="flex flex-col md:flex-row justify-between items-center gap-8">
-<div>
-<h3 class="font-heavy-header text-2xl">IMPACTGRAD</h3>
-<p class="text-[10px] uppercase font-bold tracking-widest opacity-60">© 2024 ImpactGrad Strategic Operations. All Rights Reserved.</p>
-</div>
-<div class="flex gap-8 text-[10px] uppercase font-bold tracking-widest">
-<a class="hover:text-gold transition-colors" href="#">Privacy Protocol</a>
-<a class="hover:text-gold transition-colors" href="#">Terms of Engagement</a>
-<a class="hover:text-gold transition-colors" href="#">System Log</a>
-</div>
-</div>
-</footer>
-<!-- END: Footer -->
-<script data-purpose="form-interactivity">
-    // Subtle interaction to simulate a "secure" sending process
-    document.getElementById('transmission-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const btn = this.querySelector('button');
-      const originalText = btn.innerHTML;
-      
-      btn.disabled = true;
-      btn.innerHTML = '<span>Encrypting & Routing...</span>';
-      
-      setTimeout(() => {
-        btn.innerHTML = '<span>Transmission Sent</span>';
-        btn.classList.add('bg-green-600', 'text-white');
-        this.reset();
-        
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-          btn.classList.remove('bg-green-600', 'text-white');
-        }, 3000);
-      }, 2000);
-    });
+          </div>
+        </div>
+      </aside>
+
+      <!-- form area -->
+      <div class="lg:col-span-9 bg-maroon text-white p-10 lg:p-15 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 border-r-8 border-t-8 border-gold m-4 opacity-50"></div>
+        <!-- LOGO WATERMARK -->
+        <img 
+          src="https://res.cloudinary.com/ddr8ylakx/image/upload/v1772254365/47_lcsg67.png"
+          alt="ImpactGrad Logo"
+          class="absolute pointer-events-none select-none"
+          style="width:420px; opacity:0.05; top:50%; left:65%; transform:translate(-50%,-50%); z-index:1;"
+        >
+        <div class="relative z-3 max-w-lg">
+          <h3 class="font-heavy-header text-4xl lg:text-6xl text-gold mb-10 leading-none">Request a Consultation</h3>
+          <form class="space-y-8" id="consultation-form" novalidate>
+            <!-- Row 1: Name + Email -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="name">Full Name *</label>
+                <input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input required-field" id="name" name="name" placeholder="Your full name" type="text" required />
+                <div class="validation-message text-red-400" id="name-error"></div>
+              </div>
+              <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="email">Email Address *</label>
+                <input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input required-field" id="email" name="email" placeholder="you@example.com" type="email" required />
+                <div class="validation-message text-red-400" id="email-error"></div>
+              </div>
+            </div>
+
+            <!-- Row 2: Phone + Country -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="phone">Phone Number (with country code) *</label>
+                <input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input required-field" id="phone" name="phone" placeholder="+91 98765 43210" type="tel" required />
+                <div class="validation-message text-red-400" id="phone-error"></div>
+              </div>
+              <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="country">Country of Residence *</label>
+                <input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input required-field" id="country" name="country" placeholder="e.g. India, USA" type="text" required />
+                <div class="validation-message text-red-400" id="country-error"></div>
+              </div>
+            </div>
+
+            <!-- Row 3: Education Level + Intended Start Year -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="education">Education Level *</label>
+                <select class="bg-transparent border-none p-0 text-xl focus:ring-0 form-input required-field" id="education" name="education" required>
+                  <option value="" disabled selected class="bg-maroon text-white/70">Select your level</option>
+                  <option value="highschool" class="bg-maroon">High School</option>
+                  <option value="bachelors" class="bg-maroon">Bachelor's</option>
+                  <option value="masters" class="bg-maroon">Master's</option>
+                  <option value="phd" class="bg-maroon">PhD</option>
+                  <option value="other" class="bg-maroon">Other</option>
+                </select>
+                <div class="validation-message text-red-400" id="education-error"></div>
+              </div>
+              <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="start-year">Intended Start Year *</label>
+                <select class="bg-transparent border-none p-0 text-xl focus:ring-0 form-input required-field" id="start-year" name="start-year" required>
+                  <option value="" disabled selected class="bg-maroon text-white/70">Select year</option>
+                  <option value="2025" class="bg-maroon">2025</option>
+                  <option value="2026" class="bg-maroon">2026</option>
+                  <option value="2027" class="bg-maroon">2027</option>
+                  <option value="2028+" class="bg-maroon">2028 or later</option>
+                </select>
+                <div class="validation-message text-red-400" id="start-year-error"></div>
+              </div>
+            </div>
+
+            <!-- Program (optional) -->
+            <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="program">Intended Program / Destination (optional)</label>
+              <input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input" id="program" name="program" placeholder="e.g. MS CS in USA, MBA in UK" type="text" />
+            </div>
+
+            <!-- Message with character counter -->
+            <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="message">Your Background / Questions *</label>
+              <textarea class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input resize-none required-field" id="message" name="message" placeholder="Tell us about your academic interests and goals." rows="4" maxlength="500" required></textarea>
+              <div class="flex justify-between">
+                <div class="validation-message text-red-400" id="message-error"></div>
+                <div class="char-counter" id="message-counter">0/500</div>
+              </div>
+            </div>
+
+            <!-- Referral (optional) -->
+            <div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="referral">How did you hear about us? (optional)</label>
+              <input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 form-input" id="referral" name="referral" placeholder="e.g. Google, friend, LinkedIn" type="text" />
+            </div>
+
+            <!-- Submit button -->
+            <button class="group relative inline-flex items-center justify-center px-12 py-5 font-heavy-header bg-gold text-maroon hover:bg-white transition-all duration-300 transform active:scale-95 rounded-sm focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-maroon w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none" type="submit" id="submit-btn">
+              <span class="inline-block" id="btn-text">Submit Inquiry</span>
+              <svg class="h-6 w-6 ml-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+            </button>
+            <p class="text-xs text-gold/40 mt-2" id="form-feedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL COMMAND CENTERS -->
+    <section class="px-6 lg:px-20 py-24">
+      <h2 class="font-heavy-header text-5xl lg:text-7xl mb-16">Global Command Centers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- London -->
+        <div class="group cursor-default">
+          <div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
+            <img alt="London admissions office – Europe hub" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbch6rRDvum2o0QOm__lXk3gAOy2CfaqEp_soYbKGh5ZdVvnebUeZWvwapO49p9-KrMZLbWPlTkuFhFVR0TQTh9r-pr3m82YWv5pTHESoWY3f6szxTVhLMtvsdQqatDNjI76ys2GcIMmktrucjlPMlG2SODMOU2E4cvtVYoOHCqdnec0JIlvM5XiyBPdtaiQhPvMKDv1Eom8n7RHaabljsqFberC-W1-yuuUNWin5CPGDsu7Tjw1u-hNL__J6QtcY-9XxmGQinj1Q" />
+            <div class="absolute inset-0 bg-maroon/20"></div>
+          </div>
+          <h4 class="font-heavy-header text-3xl">London</h4>
+          <p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Europe & UK Admissions Hub</p>
+          <div class="text-sm font-mono space-y-1 opacity-80">
+            <p>51.5074° N, 0.1278° W</p>
+            <p>12 Bruton Place, Mayfair</p>
+            <p>+44 20 7946 0123</p>
+          </div>
+        </div>
+        <!-- NYC -->
+        <div class="group cursor-default">
+          <div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
+            <img alt="New York admissions office – Americas hub" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8msZgoi1yOnwVODc8Lxk1tQ9UlV_oR81ghY_d00telf5om16TAcwLy1-0SwzGgt2laJueUaNUjTqFLu6saDO1qjwelO-qO5LzpNrXitfBRMnbzxYmQienORfmsftSNOwwQ_QFbgPSmET1i199rwMg4fbXL5n5edRNCDZZqmQxygKxah0FEgUAxnHLvG5qGikP0sFP0b-XoHx695f9-l26CmI-hR6Ig8y8Z9PV7UmDbPFVwPZzgx21CzDdY2RarKeYFTDPx5hfaMo" />
+            <div class="absolute inset-0 bg-maroon/20"></div>
+          </div>
+          <h4 class="font-heavy-header text-3xl">NYC</h4>
+          <p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Americas Admissions Hub</p>
+          <div class="text-sm font-mono space-y-1 opacity-80">
+            <p>40.7128° N, 74.0060° W</p>
+            <p>7 World Trade Center, FI 45</p>
+            <p>+1 212 555 0199</p>
+          </div>
+        </div>
+        <!-- Dubai -->
+        <div class="group cursor-default">
+          <div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
+            <img alt="Dubai admissions office – MENA hub" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqPiL-yip3D9NvJxKTmFmFcfWJ5M4blRwQI2VQba8CjXXmS5096y6LPDLlMMSH-BFFvlgnuxqdoLXOzBdm8KHNEY5vOz7fO4xFYLxoIhqraevhqNItljcVsComvOAet4ndTxwoaHjnIYoHDiE7te-70e4Fo8BtRmtAbcNj4dRmfL6rhIcdnG6kXveiWOBAM4lbC6vnuO2r43dW1yJcdqL4cUEgHcsnGXXEOP9R6l4RxIN6PvGfj8UzMhrAmKuE81CISTPfDZto0qU" />
+            <div class="absolute inset-0 bg-maroon/20"></div>
+          </div>
+          <h4 class="font-heavy-header text-3xl">Dubai</h4>
+          <p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">MENA Admissions Hub</p>
+          <div class="text-sm font-mono space-y-1 opacity-80">
+            <p>25.2048° N, 55.2708° E</p>
+            <p>DIFC Precinct Building 5</p>
+            <p>+971 4 362 0000</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 px-6 lg:px-20 py-12 border-t-4 border-maroon bg-cream">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+      <div>
+        <h3 class="font-heavy-header text-2xl">IMPACTGRAD</h3>
+        <p class="text-[10px] uppercase font-bold tracking-widest opacity-60">© 2025 ImpactGrad Global Admissions Advisory. All rights reserved.</p>
+      </div>
+      <div class="flex gap-8 text-[10px] uppercase font-bold tracking-widest">
+        <a class="hover:text-gold transition-colors" href="#">Privacy Policy</a>
+        <a class="hover:text-gold transition-colors" href="#">Terms of Service</a>
+        <a class="hover:text-gold transition-colors" href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ===== FORM INTERACTIVITY =====
+      const form = document.getElementById('consultation-form');
+      if (form) {
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const countryInput = document.getElementById('country');
+        const educationSelect = document.getElementById('education');
+        const startYearSelect = document.getElementById('start-year');
+        const messageInput = document.getElementById('message');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const feedback = document.getElementById('form-feedback');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const phoneError = document.getElementById('phone-error');
+        const countryError = document.getElementById('country-error');
+        const educationError = document.getElementById('education-error');
+        const startYearError = document.getElementById('start-year-error');
+        const messageError = document.getElementById('message-error');
+        const messageCounter = document.getElementById('message-counter');
+
+        function validateField(field, errorEl, condition, errorMsg) {
+          const val = field.value ? field.value.trim() : '';
+          const isValid = condition ? condition(val) : val !== '';
+          if (!val || !isValid) {
+            field.classList.add('is-invalid');
+            field.classList.remove('is-valid');
+            if (errorEl) errorEl.textContent = errorMsg || 'This field is required';
+            return false;
+          } else {
+            field.classList.remove('is-invalid');
+            field.classList.add('is-valid');
+            if (errorEl) errorEl.textContent = '';
+            return true;
+          }
+        }
+        function validateName() { return validateField(nameInput, nameError, null, 'Full name is required'); }
+        function validateEmail() {
+          const isValid = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          return validateField(emailInput, emailError, isValid, 'Valid email required');
+        }
+        function validatePhone() {
+          const isValid = (val) => /^[\+\d\s\-]{8,20}$/.test(val.replace(/\s/g, ''));
+          return validateField(phoneInput, phoneError, isValid, 'Enter a valid phone number (incl. country code)');
+        }
+        function validateCountry() { return validateField(countryInput, countryError, null, 'Country is required'); }
+        function validateEducation() { return validateField(educationSelect, educationError, (val) => val !== '', 'Please select your education level'); }
+        function validateStartYear() { return validateField(startYearSelect, startYearError, (val) => val !== '', 'Please select a start year'); }
+        function validateMessage() { return validateField(messageInput, messageError, null, 'Message is required'); }
+
+        function updateMessageCounter() {
+          const len = messageInput.value.length;
+          const max = messageInput.maxLength;
+          messageCounter.textContent = `${len}/${max}`;
+          if (len >= max) messageCounter.classList.add('text-red-400');
+          else messageCounter.classList.remove('text-red-400');
+        }
+
+        function updateButtonState() {
+          const nameOk = nameInput.value.trim() !== '';
+          const emailOk = emailInput.value.trim() !== '' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value);
+          const phoneOk = phoneInput.value.trim() !== '' && /^[\+\d\s\-]{8,20}$/.test(phoneInput.value.replace(/\s/g, ''));
+          const countryOk = countryInput.value.trim() !== '';
+          const educationOk = educationSelect.value !== '';
+          const startYearOk = startYearSelect.value !== '';
+          const messageOk = messageInput.value.trim() !== '';
+          const allValid = nameOk && emailOk && phoneOk && countryOk && educationOk && startYearOk && messageOk;
+          if (allValid) {
+            submitBtn.classList.remove('btn-disabled');
+            submitBtn.disabled = false;
+          } else {
+            submitBtn.classList.add('btn-disabled');
+            submitBtn.disabled = true;
+          }
+        }
+
+        nameInput.addEventListener('input', () => { validateName(); updateButtonState(); });
+        emailInput.addEventListener('input', () => { validateEmail(); updateButtonState(); });
+        phoneInput.addEventListener('input', () => { validatePhone(); updateButtonState(); });
+        countryInput.addEventListener('input', () => { validateCountry(); updateButtonState(); });
+        educationSelect.addEventListener('change', () => { validateEducation(); updateButtonState(); });
+        startYearSelect.addEventListener('change', () => { validateStartYear(); updateButtonState(); });
+        messageInput.addEventListener('input', () => { validateMessage(); updateMessageCounter(); updateButtonState(); });
+        updateMessageCounter();
+        updateButtonState();
+
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!validateName() || !validateEmail() || !validatePhone() || !validateCountry() || !validateEducation() || !validateStartYear() || !validateMessage()) {
+            if (feedback) { feedback.textContent = 'Please complete all required fields correctly.'; feedback.classList.add('text-gold'); }
+            return;
+          }
+          if (feedback) { feedback.textContent = ''; feedback.classList.remove('text-gold', 'text-green-300'); }
+          submitBtn.disabled = true; submitBtn.classList.add('btn-disabled'); btnText.textContent = 'Sending...';
+          setTimeout(() => {
+            submitBtn.classList.remove('bg-gold', 'text-maroon', 'btn-disabled');
+            submitBtn.classList.add('bg-green-600', 'text-white');
+            btnText.textContent = 'Inquiry Sent ✓';
+            if (feedback) { feedback.textContent = 'We’ll be in touch within 2 business days.'; feedback.classList.add('text-green-300'); }
+            setTimeout(() => {
+              form.reset();
+              [nameInput, emailInput, phoneInput, countryInput, educationSelect, startYearSelect, messageInput].forEach(f => f.classList.remove('is-valid', 'is-invalid'));
+              [nameError, emailError, phoneError, countryError, educationError, startYearError, messageError].forEach(el => { if (el) el.textContent = ''; });
+              updateMessageCounter(); updateButtonState();
+              submitBtn.classList.remove('bg-green-600', 'text-white');
+              submitBtn.classList.add('bg-gold', 'text-maroon');
+              btnText.textContent = 'Submit Inquiry';
+              if (feedback) { feedback.textContent = ''; feedback.classList.remove('text-green-300', 'text-gold'); }
+            }, 3000);
+          }, 1500);
+        });
+      }
+
+      // ===== NAVBAR SCROLL EFFECT & MOBILE MENU =====
+      const nav = document.getElementById('nav');
+      function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 60); }
+      updateNav();
+      window.addEventListener('scroll', updateNav);
+
+      const mobMenu = document.getElementById('mob-menu');
+      const body = document.body;
+      const hamBtn = document.getElementById('ham');
+      const closeBtn = document.getElementById('close-mob');
+
+      if (hamBtn) {
+        hamBtn.addEventListener('click', () => {
+          mobMenu.classList.add('open');
+          body.classList.add('menu-open');
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          mobMenu.classList.remove('open');
+          body.classList.remove('menu-open');
+        });
+      }
+      document.querySelectorAll('.mob-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobMenu.classList.remove('open');
+          body.classList.remove('menu-open');
+        });
+      });
+    })();
   </script>
-</body></html>
+</body>
+</html>
