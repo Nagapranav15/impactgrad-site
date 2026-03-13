@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ImpactGrad | Secure Inquiry Terminal</title>
+<!-- Tailwind CSS with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts for Gill Sans (closest approximation via Lexend/Poppins) and Times New Roman -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@800;900&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="brand-typography">
+    /* Using Lexend for that "Extra Heavy" Gill Sans avant-garde look */
+    .font-heavy-header {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+    .font-serif-body {
+      font-family: "Times New Roman", Times, serif;
+    }
+  </style>
+<style data-purpose="custom-theme">
+    :root {
+      --cream: #f4eacc;
+      --maroon: #3f0703;
+      --gold: #e1b43e;
+    }
+    body {
+      background-color: var(--cream);
+      color: var(--maroon);
+      overflow-x: hidden;
+    }
+    .brand-curve-tl {
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      background-color: var(--maroon);
+      border-radius: 50%;
+      top: -20vw;
+      left: -20vw;
+      z-index: 0;
+    }
+    .brand-curve-br {
+      position: absolute;
+      width: 40vw;
+      height: 40vw;
+      background-color: var(--maroon);
+      border-radius: 50%;
+      bottom: -10vw;
+      right: -10vw;
+      z-index: 0;
+    }
+    .grainy-overlay {
+      filter: contrast(120%) brightness(80%) grayscale(100%);
+      mix-blend-mode: multiply;
+    }
+    .border-gold { border-color: var(--gold); }
+    .bg-gold { background-color: var(--gold); }
+    .text-gold { color: var(--gold); }
+    .bg-maroon { background-color: var(--maroon); }
+    .text-maroon { color: var(--maroon); }
+  </style>
+</head>
+<body class="antialiased font-serif-body min-h-screen relative">
+<!-- BEGIN: Architectural Background Elements -->
+<div class="brand-curve-tl opacity-10 pointer-events-none"></div>
+<div class="brand-curve-br opacity-5 pointer-events-none"></div>
+<!-- END: Architectural Background Elements -->
+<!-- BEGIN: MainHeader -->
+<header class="relative z-10 pt-12 px-6 lg:px-20 flex justify-between items-start border-b-2 border-maroon pb-8">
+<div data-purpose="branding">
+<h2 class="font-heavy-header text-2xl leading-none">IMPACTGRAD</h2>
+<p class="text-xs tracking-widest mt-1 opacity-70">DIPLOMATIC DOSSIER v.2.04</p>
+</div>
+<div class="text-right hidden md:block">
+<p class="text-[10px] uppercase font-bold tracking-tighter mb-1">Status: Operational</p>
+<p class="text-[10px] uppercase font-bold tracking-tighter text-gold">Security Level: Level 5 Clear</p>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main class="relative z-10">
+<!-- BEGIN: Hero Section -->
+<section class="px-6 lg:px-20 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+<div class="lg:col-span-8">
+<h1 class="font-heavy-header text-[15vw] lg:text-[12rem] leading-[0.85] m-0 -ml-2 lg:-ml-4">
+          CONTACT
+        </h1>
+</div>
+<div class="lg:col-span-4 pb-4">
+<p class="text-xl lg:text-2xl leading-tight border-l-4 border-maroon pl-6 py-2">
+          Secure communications channel for high-stakes partnerships and diplomatic inquiries. Your transmission will be handled with absolute discretion.
+        </p>
+</div>
+</section>
+<!-- END: Hero Section -->
+<!-- BEGIN: Contact & Transmission -->
+<section class="px-6 lg:px-20 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 border-t-2 border-maroon border-b-2">
+<!-- Transmission Technical Specs -->
+<aside class="lg:col-span-3 space-y-12">
+<div class="space-y-4" data-purpose="terminal-specs">
+<div class="border-t border-maroon pt-4">
+<span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Uplink Encryption</span>
+<p class="font-mono text-sm uppercase">AES-256 / RSA-4096</p>
+</div>
+<div class="border-t border-maroon pt-4">
+<span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Connection Bandwidth</span>
+<p class="font-mono text-sm uppercase">Dedicated 10 GBPS</p>
+</div>
+<div class="border-t border-maroon pt-4">
+<span class="text-[10px] block font-bold uppercase mb-2 opacity-60">Node Status</span>
+<p class="font-mono text-sm uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
+              Active Ready
+            </p>
+</div>
+</div>
+</aside>
+<!-- Secure Transmission Form -->
+<div class="lg:col-span-9 bg-maroon text-white p-8 lg:p-16 relative overflow-hidden">
+<!-- Decoration Inside Form -->
+<div class="absolute top-0 right-0 w-32 h-32 border-r-8 border-t-8 border-gold m-4 opacity-50"></div>
+<div class="relative z-10 max-w-2xl">
+<h3 class="font-heavy-header text-4xl lg:text-6xl text-gold mb-10 leading-none">Secure Transmission</h3>
+<form class="space-y-8" id="transmission-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="id-code">Origin Entity (Name)</label>
+<input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0" id="id-code" placeholder="SURNAME, INITIALS" type="text"/>
+</div>
+<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="freq">Comms Frequency (Email)</label>
+<input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0" id="freq" placeholder="SECURE@NODE.ORG" type="email"/>
+</div>
+</div>
+<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="subject">Briefing Subject</label>
+<input class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0" id="subject" placeholder="STRATEGIC PARTNERSHIP REQ" type="text"/>
+</div>
+<div class="flex flex-col border-b border-gold/30 focus-within:border-gold transition-colors pb-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-gold mb-2" for="intelligence">Encrypted Intelligence (Message)</label>
+<textarea class="bg-transparent border-none p-0 text-xl placeholder:text-white/20 focus:ring-0 resize-none" id="intelligence" placeholder="INPUT DATA..." rows="4"></textarea>
+</div>
+<button class="group relative inline-flex items-center justify-center px-12 py-5 font-heavy-header bg-gold text-maroon hover:bg-white transition-all duration-300 transform active:scale-95" type="submit">
+<span>Execute Transmission</span>
+<svg class="h-6 w-6 ml-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- END: Contact & Transmission -->
+<!-- BEGIN: Global Command Centers -->
+<section class="px-6 lg:px-20 py-24">
+<h2 class="font-heavy-header text-5xl lg:text-7xl mb-16">Global Command Centers</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- London Node -->
+<div class="group cursor-default">
+<div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
+<img alt="Architectural shot of London Node" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbch6rRDvum2o0QOm__lXk3gAOy2CfaqEp_soYbKGh5ZdVvnebUeZWvwapO49p9-KrMZLbWPlTkuFhFVR0TQTh9r-pr3m82YWv5pTHESoWY3f6szxTVhLMtvsdQqatDNjI76ys2GcIMmktrucjlPMlG2SODMOU2E4cvtVYoOHCqdnec0JIlvM5XiyBPdtaiQhPvMKDv1Eom8n7RHaabljsqFberC-W1-yuuUNWin5CPGDsu7Tjw1u-hNL__J6QtcY-9XxmGQinj1Q"/>
+<div class="absolute inset-0 bg-maroon/20"></div>
+</div>
+<h4 class="font-heavy-header text-3xl">London</h4>
+<p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Node 01: EMEA Division</p>
+<div class="text-sm font-mono space-y-1 opacity-80">
+<p>51.5074° N, 0.1278° W</p>
+<p>12 Bruton Place, Mayfair</p>
+<p>+44 20 7946 0000</p>
+</div>
+</div>
+<!-- NYC Node -->
+<div class="group cursor-default">
+<div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
+<img alt="Architectural shot of NYC Node" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8msZgoi1yOnwVODc8Lxk1tQ9UlV_oR81ghY_d00telf5om16TAcwLy1-0SwzGgt2laJueUaNUjTqFLu6saDO1qjwelO-qO5LzpNrXitfBRMnbzxYmQienORfmsftSNOwwQ_QFbgPSmET1i199rwMg4fbXL5n5edRNCDZZqmQxygKxah0FEgUAxnHLvG5qGikP0sFP0b-XoHx695f9-l26CmI-hR6Ig8y8Z9PV7UmDbPFVwPZzgx21CzDdY2RarKeYFTDPx5hfaMo"/>
+<div class="absolute inset-0 bg-maroon/20"></div>
+</div>
+<h4 class="font-heavy-header text-3xl">NYC</h4>
+<p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Node 02: Americas Division</p>
+<div class="text-sm font-mono space-y-1 opacity-80">
+<p>40.7128° N, 74.0060° W</p>
+<p>7 World Trade Center, FI 45</p>
+<p>+1 212 555 0199</p>
+</div>
+</div>
+<!-- Dubai Node -->
+<div class="group cursor-default">
+<div class="aspect-[4/5] overflow-hidden border-2 border-maroon relative mb-6">
+<img alt="Architectural shot of Dubai Node" class="w-full h-full object-cover grainy-overlay group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqPiL-yip3D9NvJxKTmFmFcfWJ5M4blRwQI2VQba8CjXXmS5096y6LPDLlMMSH-BFFvlgnuxqdoLXOzBdm8KHNEY5vOz7fO4xFYLxoIhqraevhqNItljcVsComvOAet4ndTxwoaHjnIYoHDiE7te-70e4Fo8BtRmtAbcNj4dRmfL6rhIcdnG6kXveiWOBAM4lbC6vnuO2r43dW1yJcdqL4cUEgHcsnGXXEOP9R6l4RxIN6PvGfj8UzMhrAmKuE81CISTPfDZto0qU"/>
+<div class="absolute inset-0 bg-maroon/20"></div>
+</div>
+<h4 class="font-heavy-header text-3xl">Dubai</h4>
+<p class="text-xs uppercase font-bold tracking-widest text-maroon/60 mb-4">Node 03: MENA Division</p>
+<div class="text-sm font-mono space-y-1 opacity-80">
+<p>25.2048° N, 55.2708° E</p>
+<p>DIFC Precinct Building 5</p>
+<p>+971 4 362 0000</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Global Command Centers -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="relative z-10 px-6 lg:px-20 py-12 border-t-4 border-maroon bg-cream">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<h3 class="font-heavy-header text-2xl">IMPACTGRAD</h3>
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-60">© 2024 ImpactGrad Strategic Operations. All Rights Reserved.</p>
+</div>
+<div class="flex gap-8 text-[10px] uppercase font-bold tracking-widest">
+<a class="hover:text-gold transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-gold transition-colors" href="#">Terms of Engagement</a>
+<a class="hover:text-gold transition-colors" href="#">System Log</a>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+<script data-purpose="form-interactivity">
+    // Subtle interaction to simulate a "secure" sending process
+    document.getElementById('transmission-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      const originalText = btn.innerHTML;
+      
+      btn.disabled = true;
+      btn.innerHTML = '<span>Encrypting & Routing...</span>';
+      
+      setTimeout(() => {
+        btn.innerHTML = '<span>Transmission Sent</span>';
+        btn.classList.add('bg-green-600', 'text-white');
+        this.reset();
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          btn.classList.remove('bg-green-600', 'text-white');
+        }, 3000);
+      }, 2000);
+    });
+  </script>
+</body></html>
